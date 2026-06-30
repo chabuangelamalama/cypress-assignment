@@ -1,37 +1,32 @@
-
-
-describe('Mini Project', () => {
+describe('TodoMVC Tests', () => {
 
   beforeEach(() => {
-    cy.visit('https://testautomationpractice.blogspot.com/');
-  });
+    cy.visit('https://todomvc.com/examples/react/dist/')
+  })
 
-  it('fills the complete form', () => {
+  it('should add a new todo', () => {
+    cy.get('.new-todo').type('Learn Cypress{enter}')
+    cy.contains('Learn Cypress').should('be.visible')
+  })
 
-    cy.get('#name').type('Angela');
-    cy.get('#email').type('angela@gmail.com');
-    cy.get('#phone').type('0712345678');
-    cy.get('#textarea').type('I am learning Cypress.');
+  it('should mark a todo as completed', () => {
+    cy.get('.new-todo').type('Complete homework{enter}')
+    cy.get('.toggle').click()
+    cy.get('.todo-list li').should('have.class', 'completed')
+  })
 
-  
-    cy.get('#female').check();
+  it('should delete a todo', () => {
+    cy.get('.new-todo').type('Delete this task{enter}')
+    cy.contains('Delete this task')
+      .parents('li')
+      .invoke('show')
+      .find('.destroy')
+      .click({ force: true })
 
-   
-    cy.get('#sunday').check();
-    cy.get('#monday').check();
-    cy.get('#monday').uncheck();
+    cy.contains('Delete this task').should('not.exist')
+  })
 
-  
-    cy.get('#country').select('Kenya');
-    
-    cy.get('#country').scrollIntoView();
+})
 
-    cy.get('#name').should('have.value', 'Angela');
-    cy.get('#female').should('be.checked');
-    cy.get('#sunday').should('be.checked');
-    cy.get('#monday').should('not.be.checked');
-    cy.get('#country').should('have.value', 'Kenya');
 
-  });
 
-});
